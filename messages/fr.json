@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Mohamed Hichri · Ingénieur IA",
+    "description": "Ingénieur IA · LLM, RAG & GenAI. Je transforme des cas d'usage LLM en systèmes sécurisés déployés en production."
+  },
+  "a11y": {
+    "skip": "Aller au contenu",
+    "mainNav": "Navigation principale",
+    "preferences": "Préférences d'affichage",
+    "themeGroup": "Thème de couleur",
+    "languageGroup": "Langue",
+    "light": "Thème clair",
+    "dark": "Thème sombre",
+    "switchToDark": "Passer en mode sombre",
+    "switchToLight": "Passer en mode clair",
+    "switchLanguage": "Switch to English",
+    "avatar": "Portrait de {name}"
+  },
+  "nav": {
+    "home": "Accueil",
+    "theme": "Thème",
+    "language": "English"
+  },
+  "hero": {
+    "greeting": "Bonjour, je suis {name}",
+    "location": "Basé à {location}"
+  },
+  "sections": {
+    "work": "Expérience professionnelle",
+    "skills": "Compétences",
+    "education": "Formation",
+    "certifications": "Certifications",
+    "languages": "Langues"
+  },
+  "work": {
+    "present": "Aujourd'hui",
+    "toggle": "Afficher les détails pour {company}"
+  },
+  "projects": {
+    "pill": "Mes projets",
+    "title": "Découvrez mes derniers travaux",
+    "subtitle": "De la vérification de conformité par IA à la simulation temps réel : des systèmes en production pour des clients de l'aéronautique et de l'ingénierie numérique.",
+    "clientProject": "Projet client",
+    "previous": "Projet précédent",
+    "next": "Projet suivant",
+    "goTo": "Aller au projet {index}",
+    "carousel": "Projets",
+    "slide": "{index} sur {total}",
+    "mediaPlaceholder": "Capture d'écran à venir"
+  },
+  "client": {
+    "pill": "Client actuel",
+    "title": "Ce que je construis en ce moment",
+    "subtitle": "Depuis {date}, via {via}, je construis des systèmes d'IA et de simulation pour {client} ({country}).",
+    "domain": "Domaine",
+    "stack": "Stack",
+    "live": "En cours"
+  },
+  "contact": {
+    "pill": "Contact",
+    "title": "Me contacter",
+    "text": "Un poste en IA ou un projet LLM / RAG ? Écrivez-moi à <email>{address}</email> ou envoyez un message sur <linkedin>LinkedIn</linkedin>."
+  },
+  "chat": {
+    "open": "Une question ?",
+    "title": "Questions sur Mohamed",
+    "subtitle": "Réponses instantanées tirées de son CV",
+    "close": "Fermer le chat",
+    "placeholder": "Posez une question…",
+    "send": "Envoyer",
+    "suggestions": "Questions suggérées",
+    "greeting": "Bonjour ! Posez-moi vos questions sur l'expérience, les compétences ou les projets de Mohamed.",
+    "fallback": "Je n'ai pas encore de réponse à cette question. Passez par la section contact ci-dessous : Mohamed vous répondra directement.",
+    "you": "Vous",
+    "bot": "Assistant",
+    "reset": "Effacer la conversation"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "home": "Retour à l'accueil"
+  }
+}

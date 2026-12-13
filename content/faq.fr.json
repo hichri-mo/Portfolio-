@@ -1,0 +1,86 @@
+[
+  {
+    "id": "who",
+    "question": "Qui es-tu ?",
+    "keywords": ["qui", "présente", "présentation", "toi", "mohamed", "hichri", "profil"],
+    "answer": "Mohamed Hichri, ingénieur IA à Tunis, 1,5 an d'expérience sur les systèmes LLM, RAG et GenAI.",
+    "suggested": true
+  },
+  {
+    "id": "skills",
+    "question": "Quelles sont tes compétences clés ?",
+    "keywords": ["compétences", "competences", "stack", "technologies", "outils", "expertise", "python", "langchain", "pytorch", "fastapi"],
+    "answer": "LLM (LLaMA 3, Qwen), RAG, fine-tuning, embeddings, LangChain, Hugging Face, PyTorch, et backends Python/FastAPI avec CI/CD Docker.",
+    "suggested": true
+  },
+  {
+    "id": "current",
+    "question": "Quel est ton poste actuel ?",
+    "keywords": ["poste", "travail", "actuel", "maintenant", "entreprise", "employeur", "sherpa", "solize", "job"],
+    "answer": "Ingénieur IA chez Sherpa-Engineering MENA depuis janvier 2026, pour le client Solize (Japon) : PHIREQ et une plateforme de co-simulation FMU.",
+    "suggested": true
+  },
+  {
+    "id": "phireq",
+    "question": "Qu'est-ce que PHIREQ ?",
+    "keywords": ["phireq", "exigences", "vérification", "verification", "conformité", "conformite", "outil"],
+    "answer": "Un outil IA qui automatise la vérification des exigences logicielles sur les livrables clients grâce à l'extraction documentaire hybride, la recherche sémantique et l'analyse LLM, sécurisé par OAuth 2.0 / Keycloak et OTP.",
+    "suggested": true
+  },
+  {
+    "id": "fmu",
+    "question": "Qu'est-ce que la plateforme de co-simulation FMU ?",
+    "keywords": ["fmu", "fmi", "simulation", "co-simulation", "temps réel", "celery", "redis", "rust", "moteurs"],
+    "answer": "Une plateforme de co-simulation human-in-the-loop pour Solize : 4 moteurs comparés (JavaFMI, FMPy, FMI4C, Rust), 6× à 20× le temps réel sur une architecture distribuée FastAPI, Celery et Redis avec workers Linux/Windows, et pilotage en direct via des scénarios interactifs.",
+    "suggested": false
+  },
+  {
+    "id": "aerospace",
+    "question": "As-tu une expérience dans l'aéronautique ?",
+    "keywords": ["aéronautique", "aeronautique", "aérospatial", "aviation", "safran", "capgemini"],
+    "answer": "Oui : chez Capgemini Engineering pour Safran, un prototype de vérification des exigences logicielles avec LLaMA 3, le RAG et une démo Streamlit.",
+    "suggested": false
+  },
+  {
+    "id": "finetuning",
+    "question": "As-tu déjà fait du fine-tuning ?",
+    "keywords": ["fine-tuning", "finetuning", "fine-tuné", "entraîner", "entrainement", "qwen", "twensa", "hugging face"],
+    "answer": "Oui : Qwen2.5-3B-Instruct sur les données de l'entreprise chez Twensa Hosting AIHub, avec Hugging Face Transformers.",
+    "suggested": false
+  },
+  {
+    "id": "education",
+    "question": "Quelle est ta formation ?",
+    "keywords": ["formation", "diplôme", "diplome", "études", "etudes", "école", "ecole", "université", "ingénieur", "licence", "epi", "fseg"],
+    "answer": "Diplôme d'ingénieur en informatique de l'EPI Sousse (2025) et licence en informatique de gestion de la FSEG Nabeul (2022).",
+    "suggested": false
+  },
+  {
+    "id": "certifications",
+    "question": "As-tu des certifications ?",
+    "keywords": ["certification", "certifications", "certificat", "aws", "azure", "az-900", "google cloud", "gcp"],
+    "answer": "AWS Academy Cloud Architecting et Cloud Foundations, Microsoft AZ-900, Google Cloud Introduction to LLMs et Introduction to Generative AI.",
+    "suggested": false
+  },
+  {
+    "id": "languages",
+    "question": "Quelles langues parles-tu ?",
+    "keywords": ["langues", "parles", "arabe", "français", "francais", "anglais"],
+    "answer": "Arabe (langue maternelle), français (courant), anglais (professionnel).",
+    "suggested": false
+  },
+  {
+    "id": "availability",
+    "question": "Es-tu disponible ?",
+    "keywords": ["disponible", "disponibilité", "disponibilite", "opportunités", "recrutement", "embauche", "télétravail", "préavis", "freelance"],
+    "answer": "[PLACEHOLDER : disponibilité, télétravail/sur site, préavis]",
+    "suggested": false
+  },
+  {
+    "id": "contact",
+    "question": "Comment te contacter ?",
+    "keywords": ["contact", "contacter", "email", "mail", "joindre", "linkedin", "github", "message"],
+    "answer": "Par email à mo.hichri@gmail.com, ou sur LinkedIn et GitHub (hichri-mo).",
+    "suggested": true
+  }
+]

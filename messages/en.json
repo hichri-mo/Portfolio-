@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Mohamed Hichri · AI Engineer",
+    "description": "AI Engineer · LLM, RAG & GenAI. I turn LLM use cases into secure systems running in production."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main navigation",
+    "preferences": "Display preferences",
+    "themeGroup": "Color theme",
+    "languageGroup": "Language",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode",
+    "switchLanguage": "Passer en français",
+    "avatar": "Portrait of {name}"
+  },
+  "nav": {
+    "home": "Home",
+    "theme": "Theme",
+    "language": "Français"
+  },
+  "hero": {
+    "greeting": "Hi, I'm {name}",
+    "location": "Based in {location}"
+  },
+  "sections": {
+    "work": "Work Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "certifications": "Certifications",
+    "languages": "Languages"
+  },
+  "work": {
+    "present": "Present",
+    "toggle": "Show details for {company}"
+  },
+  "projects": {
+    "pill": "My Projects",
+    "title": "Check out my latest work",
+    "subtitle": "From AI compliance checking to real-time simulation: production systems built for clients in aerospace and digital engineering.",
+    "clientProject": "Client project",
+    "previous": "Previous project",
+    "next": "Next project",
+    "goTo": "Go to project {index}",
+    "carousel": "Projects",
+    "slide": "{index} of {total}",
+    "mediaPlaceholder": "Screenshot coming soon"
+  },
+  "client": {
+    "pill": "Current client",
+    "title": "What I'm building now",
+    "subtitle": "Since {date}, through {via}, I build AI and simulation systems for {client} ({country}).",
+    "domain": "Domain",
+    "stack": "Stack",
+    "live": "In progress"
+  },
+  "contact": {
+    "pill": "Contact",
+    "title": "Get in Touch",
+    "text": "Want to talk about an AI role or an LLM / RAG project? Email me at <email>{address}</email> or send a message on <linkedin>LinkedIn</linkedin>."
+  },
+  "chat": {
+    "open": "Ask me",
+    "title": "Ask about Mohamed",
+    "subtitle": "Instant answers from his CV",
+    "close": "Close chat",
+    "placeholder": "Type a question…",
+    "send": "Send",
+    "suggestions": "Suggested questions",
+    "greeting": "Hi! Ask me anything about Mohamed's experience, skills or projects.",
+    "fallback": "I don't have an answer for that yet. Please reach out through the contact section below: Mohamed will reply directly.",
+    "you": "You",
+    "bot": "Assistant",
+    "reset": "Clear conversation"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "text": "The page you're looking for doesn't exist or may have been moved.",
+    "home": "Go to Home"
+  }
+}

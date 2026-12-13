@@ -1,0 +1,86 @@
+[
+  {
+    "id": "who",
+    "question": "Who are you?",
+    "keywords": ["who", "about", "introduce", "yourself", "mohamed", "hichri", "profile"],
+    "answer": "Mohamed Hichri, AI engineer based in Tunis with 1.5 years of experience in LLM, RAG and GenAI systems.",
+    "suggested": true
+  },
+  {
+    "id": "skills",
+    "question": "What are your main skills?",
+    "keywords": ["skills", "stack", "technologies", "tools", "expertise", "python", "langchain", "pytorch", "fastapi"],
+    "answer": "LLMs (LLaMA 3, Qwen), RAG, fine-tuning, embeddings, LangChain, Hugging Face, PyTorch, and Python/FastAPI backends with Docker CI/CD.",
+    "suggested": true
+  },
+  {
+    "id": "current",
+    "question": "Where do you work now?",
+    "keywords": ["job", "current", "now", "company", "employer", "sherpa", "solize", "position"],
+    "answer": "AI Engineer at Sherpa-Engineering MENA since January 2026, for client Solize (Japan): PHIREQ and an FMU co-simulation platform.",
+    "suggested": true
+  },
+  {
+    "id": "phireq",
+    "question": "What is PHIREQ?",
+    "keywords": ["phireq", "requirement", "verification", "compliance", "tool"],
+    "answer": "An AI tool that automates software-requirement verification on client deliverables using hybrid document extraction, semantic search and LLM analysis, secured with OAuth 2.0 / Keycloak and OTP.",
+    "suggested": true
+  },
+  {
+    "id": "fmu",
+    "question": "What is the FMU co-simulation platform?",
+    "keywords": ["fmu", "fmi", "simulation", "co-simulation", "real time", "celery", "redis", "rust", "engines"],
+    "answer": "A human-in-the-loop co-simulation platform for Solize: 4 engines benchmarked (JavaFMI, FMPy, FMI4C, Rust), 6× to 20× real time on a distributed FastAPI, Celery and Redis architecture with Linux/Windows workers, and live steering through interactive scenarios.",
+    "suggested": false
+  },
+  {
+    "id": "aerospace",
+    "question": "Have you worked in aerospace?",
+    "keywords": ["aerospace", "aviation", "safran", "capgemini", "aeronautics"],
+    "answer": "Yes: at Capgemini Engineering for Safran, a prototype verifying software requirements with LLaMA 3, RAG and a Streamlit demo.",
+    "suggested": false
+  },
+  {
+    "id": "finetuning",
+    "question": "Have you fine-tuned models?",
+    "keywords": ["fine-tune", "fine-tuning", "finetune", "train", "training", "qwen", "twensa", "hugging face"],
+    "answer": "Yes: Qwen2.5-3B-Instruct on company data at Twensa Hosting AIHub, with Hugging Face Transformers.",
+    "suggested": false
+  },
+  {
+    "id": "education",
+    "question": "What is your education?",
+    "keywords": ["education", "degree", "study", "studies", "school", "university", "engineering", "bachelor", "epi", "fseg"],
+    "answer": "Engineering degree in Computer Science from EPI Sousse (2025) and a Bachelor in Business Computing from FSEG Nabeul (2022).",
+    "suggested": false
+  },
+  {
+    "id": "certifications",
+    "question": "Do you have certifications?",
+    "keywords": ["certification", "certifications", "certificate", "aws", "azure", "az-900", "google cloud", "gcp"],
+    "answer": "AWS Academy Cloud Architecting and Cloud Foundations, Microsoft AZ-900, Google Cloud Introduction to LLMs and Introduction to Generative AI.",
+    "suggested": false
+  },
+  {
+    "id": "languages",
+    "question": "Which languages do you speak?",
+    "keywords": ["languages", "speak", "arabic", "french", "english"],
+    "answer": "Arabic (native), French (fluent), English (professional).",
+    "suggested": false
+  },
+  {
+    "id": "availability",
+    "question": "Are you open to opportunities?",
+    "keywords": ["open", "available", "availability", "opportunities", "hire", "hiring", "remote", "notice", "freelance"],
+    "answer": "[PLACEHOLDER: availability, remote/on-site, notice period]",
+    "suggested": false
+  },
+  {
+    "id": "contact",
+    "question": "How can I contact you?",
+    "keywords": ["contact", "email", "mail", "reach", "linkedin", "github", "message"],
+    "answer": "Email mo.hichri@gmail.com, or LinkedIn and GitHub (hichri-mo).",
+    "suggested": true
+  }
+]
