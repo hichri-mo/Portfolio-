@@ -19,15 +19,16 @@ type FaqItem = {
 };
 
 /**
- * Bot messages are either an AI reply (text) or a local FAQ answer (faqId,
- * re-rendered in the active locale). "__fallback" when nothing matched.
+ * Bot messages keep the FAQ entry id, so they are re-rendered in the active
+ * locale. "__fallback" when nothing matched.
  */
 type Message =
   | { role: "user"; text: string }
-  | { role: "bot"; text: string }
   | { role: "bot"; faqId: string };
 
-const FAQ: Record<string, FaqItem[]> = { en: faqEn, fr: faqFr };
+// Entries still waiting for real data are never shown to visitors
+const filled = (items: FaqItem[]) => items.filter((i) => !i.answer.includes("PLACEHOLDER"));
+const FAQ: Record<string, FaqItem[]> = { en: filled(faqEn), fr: filled(faqFr) };
 const FALLBACK = "__fallback";
 const STORAGE_OPEN = "faq-chat-open";
 const STORAGE_HISTORY = "faq-chat-history";
@@ -95,8 +96,6 @@ function FaqChatInner() {
     readSession<Message[]>(STORAGE_HISTORY, [])
   );
   const [input, setInput] = useState("");
-  const [typing, setTyping] = useState(false);
-  const [busy, setBusy] = useState(false);
 
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -124,7 +123,7 @@ function FaqChatInner() {
       top: listRef.current.scrollHeight,
       behavior: reduceMotion ? "auto" : "smooth",
     });
-  }, [messages, typing, reduceMotion]);
+  }, [messages, reduceMotion]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -136,71 +135,20 @@ function FaqChatInner() {
   }, []);
 
   const botText = useCallback(
-    (m: Message) =>
-      "text" in m
-        ? m.text
-        : m.faqId === FALLBACK
-          ? tr("fallback")
-          : (byId.get(m.faqId)?.answer ?? tr("fallback")),
+    (faqId: string) => byId.get(faqId)?.answer ?? tr("fallback"),
     [byId, tr]
   );
 
-  /** Ask the AI (/api/chat, streamed); fall back to the local FAQ if it is unavailable. */
+  /** Answer from the local FAQ (the site is static: there is no server to call). */
   const ask = useCallback(
-    async (text: string) => {
+    (text: string) => {
       const question = text.trim();
-      if (!question || busy) return;
-
-      const history = [...messages, { role: "user", text: question } as Message]
-        .slice(-10)
-        .map((m) => ({
-          role: m.role === "user" ? "user" : "assistant",
-          content: m.role === "user" ? (m as { text: string }).text : botText(m),
-        }));
-
-      setMessages((m) => [...m, { role: "user", text: question }]);
+      if (!question) return;
+      const faqId = findAnswer(question, items, fuse);
+      setMessages((m) => [...m, { role: "user", text: question }, { role: "bot", faqId }]);
       setInput("");
-      setTyping(true);
-      setBusy(true);
-
-      let answered = false;
-      try {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ locale, messages: history }),
-        });
-        if (res.ok && res.body) {
-          const reader = res.body.getReader();
-          const decoder = new TextDecoder();
-          let reply = "";
-          for (;;) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            reply += decoder.decode(value, { stream: true });
-            if (!reply) continue;
-            if (!answered) {
-              answered = true;
-              setTyping(false);
-              setMessages((m) => [...m, { role: "bot", text: reply }]);
-            } else {
-              const current = reply;
-              setMessages((m) => [...m.slice(0, -1), { role: "bot", text: current }]);
-            }
-          }
-        }
-      } catch {
-        // network error: use the local FAQ below
-      }
-
-      if (!answered) {
-        const faqId = findAnswer(question, items, fuse);
-        setMessages((m) => [...m, { role: "bot", faqId }]);
-      }
-      setTyping(false);
-      setBusy(false);
     },
-    [busy, messages, botText, locale, items, fuse]
+    [items, fuse]
   );
 
   // Esc closes; Tab stays inside the dialog
@@ -333,7 +281,7 @@ function FaqChatInner() {
                   </Bubble>
                 ) : (
                   <Bubble key={i} role="bot" label={tr("bot")}>
-                    {"faqId" in m && m.faqId === FALLBACK ? (
+                    {m.faqId === FALLBACK ? (
                       <>
                         {tr("fallback")}{" "}
                         <a
@@ -345,22 +293,10 @@ function FaqChatInner() {
                         </a>
                       </>
                     ) : (
-                      <span className="whitespace-pre-wrap">{botText(m)}</span>
+                      <span className="whitespace-pre-wrap">{botText(m.faqId)}</span>
                     )}
                   </Bubble>
                 )
-              )}
-              {typing && (
-                <div className="flex gap-1 self-start rounded-2xl rounded-bl-sm bg-muted px-3 py-3" aria-hidden>
-                  {[0, 1, 2].map((d) => (
-                    <motion.span
-                      key={d}
-                      className="size-1.5 rounded-full bg-muted-foreground"
-                      animate={reduceMotion ? undefined : { opacity: [0.3, 1, 0.3] }}
-                      transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }}
-                    />
-                  ))}
-                </div>
               )}
             </div>
 
@@ -375,7 +311,6 @@ function FaqChatInner() {
                       key={s.id}
                       type="button"
                       onClick={() => ask(s.question)}
-                      disabled={busy}
                       className="rounded-full border bg-background px-2.5 py-1 text-xs transition-colors hover:bg-muted cursor-pointer"
                     >
                       {s.question}
@@ -407,7 +342,7 @@ function FaqChatInner() {
               />
               <button
                 type="submit"
-                disabled={!input.trim() || busy}
+                disabled={!input.trim()}
                 aria-label={tr("send")}
                 className="flex size-9 flex-none items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >

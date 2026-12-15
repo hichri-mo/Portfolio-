@@ -24,6 +24,9 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Only /en and /fr exist
+export const dynamicParams = false;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
@@ -35,31 +38,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const tr = await getTranslations({ locale, namespace: "meta" });
 
+  const image = { url: `/${locale}/og.png`, width: 1200, height: 630, alt: DATA.name };
+
   return {
     metadataBase: new URL(DATA.url),
     title: { default: tr("title"), template: `%s | ${DATA.name}` },
     description: tr("description"),
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `/${locale}/`,
       languages: {
-        en: "/en",
-        fr: "/fr",
-        "x-default": "/en",
+        en: "/en/",
+        fr: "/fr/",
+        "x-default": "/en/",
       },
     },
     openGraph: {
       title: tr("title"),
       description: tr("description"),
-      url: `/${locale}`,
+      url: `/${locale}/`,
       siteName: DATA.name,
       locale: locale === "fr" ? "fr_FR" : "en_US",
       alternateLocale: locale === "fr" ? "en_US" : "fr_FR",
       type: "profile",
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: tr("title"),
       description: tr("description"),
+      images: [image],
     },
     robots: { index: true, follow: true },
   };
@@ -78,7 +85,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     name: DATA.name,
     jobTitle: t(DATA.role, locale),
     email: `mailto:${DATA.contact.email}`,
-    url: `${DATA.url}/${locale}`,
+    url: `${DATA.url}/${locale}/`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Tunis",

@@ -5,18 +5,13 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-    ];
+  // GitHub Pages only serves static files: `next build` writes the site to out/
+  output: "export",
+  // /en/ is written as en/index.html, which GitHub Pages serves directly
+  trailingSlash: true,
+  experimental: {
+    // src/app/global-not-found.tsx becomes 404.html
+    globalNotFound: true,
   },
 };
 

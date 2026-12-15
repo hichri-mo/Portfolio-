@@ -22,8 +22,8 @@ export function t(field: L, locale: Locale | string): string {
 export const DATA = {
   name: "Mohamed Hichri",
   initials: "MH",
-  // [PLACEHOLDER] set NEXT_PUBLIC_SITE_URL to the deployed URL (used for SEO + OG images)
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // Public URL (SEO + social preview images); NEXT_PUBLIC_SITE_URL overrides it
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://hichri-mo.github.io",
   location: { en: "Tunis, Tunisia", fr: "Tunis, Tunisie" } as L,
   role: {
     en: "AI Engineer · LLM, RAG & GenAI",

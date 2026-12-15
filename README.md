@@ -1,4 +1,4 @@
-# Portfolio-
+# hichri-mo.github.io
 
 Bilingual (English / French) portfolio of **Mohamed Hichri**, AI Engineer (LLM, RAG & GenAI).
 
@@ -20,8 +20,8 @@ Requires Node 18+ and pnpm.
 ```bash
 pnpm install
 pnpm dev          # http://localhost:3000
-pnpm build        # production build
-pnpm start        # serve the build
+pnpm build        # static site in out/
+pnpm start        # serve out/ locally
 pnpm lint
 ```
 
@@ -50,7 +50,7 @@ Search the project for `[PLACEHOLDER` to find them all:
 - **Project screenshots or videos:** set `image` or `video` on a project. Until then a grid panel with the project's key figure is shown.
 - **Certification links:** set `href` on each certification to make its chip clickable.
 - **Availability** (chatbot): edit the `availability` answer in both FAQ files.
-- **Site URL:** copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` (also set it in Vercel).
+- **Site URL:** defaults to `https://hichri-mo.github.io`; change `url` in `resume.tsx` if you move to a custom domain.
 
 ## How to…
 
@@ -88,21 +88,13 @@ Search the project for `[PLACEHOLDER` to find them all:
 
 **Change a translation:** edit `messages/en.json` / `messages/fr.json`. Both files must keep the same keys.
 
-## AI chat (OpenRouter)
+## Deploy to GitHub Pages
 
-The chat calls `src/app/api/chat/route.ts`, which sends the question to [OpenRouter](https://openrouter.ai) with a system prompt built only from `resume.tsx` and the FAQ files. The API key never reaches the browser.
+The site is a static export (`output: "export"`), published at <https://hichri-mo.github.io> by `.github/workflows/deploy.yml` on every push to `main`.
 
-- Set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in `.env` (local) and in Vercel's environment variables (production). `.env` is git-ignored.
-- `OPENROUTER_MODEL` can list several models separated by commas, e.g. `google/gemma-4-26b-a4b-it:free,openai/gpt-4o`: OpenRouter tries them in order (free models are often rate-limited).
-- If the AI is unavailable (no key, rate limit, network error), the chat answers from the local FAQ files instead.
-- Limits: 20 questions per visitor IP per 10 minutes, 500 characters per message, last 10 messages sent as context.
+One-time setup: the repo must be named `hichri-mo.github.io`, and **Settings → Pages → Source** must be set to **GitHub Actions**.
 
-## Deploy to Vercel
-
-1. Push this repo to GitHub.
-2. On [vercel.com](https://vercel.com), **Add New → Project**, import the repo. Vercel detects Next.js and pnpm.
-3. Add the environment variable `NEXT_PUBLIC_SITE_URL` = your Vercel URL (or custom domain).
-4. Deploy. `/` redirects to `/en` or `/fr` based on the visitor's browser language.
+GitHub Pages has no server, so API routes, redirects and custom headers are not available. `/` picks `/en/` or `/fr/` in the browser (`src/app/(root)/page.tsx`), and `src/app/global-not-found.tsx` becomes `404.html`.
 
 ## Credits
 

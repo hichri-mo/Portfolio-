@@ -1,11 +1,19 @@
 import { DATA, t } from "@/data/resume";
+import { routing } from "@/i18n/routing";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = DATA.name;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Social preview image, written at build time as /en/og.png and /fr/og.png.
+// (The opengraph-image convention exports a file without extension, which
+// GitHub Pages would not serve as an image.)
+export const dynamic = "force-static";
+
+const size = { width: 1200, height: 630 };
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 async function loadFont() {
   try {
@@ -15,11 +23,10 @@ async function loadFont() {
   }
 }
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ locale: string }> }
+) {
   const { locale } = await params;
   const font = await loadFont();
 
